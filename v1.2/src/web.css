@@ -1,0 +1,484 @@
+/* Web controls and reduced height for desktop and notebook screens. */
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  background: #f5f7fb;
+}
+:root {
+  --blue: #1f60e8;
+  --side: clamp(22px, 3.7vw, 76px);
+  --ink: #14243f;
+  --bg: #f5f7fb;
+}
+button {
+  touch-action: manipulation;
+}
+.wrap {
+  max-width: 1620px;
+}
+.brand,
+.brand img {
+  flex: none;
+}
+.head {
+  height: 72px;
+}
+.tools .webmode {
+  padding: 5px 10px;
+  background: #f0f5fb;
+  border-radius: 8px;
+  color: #405c7a;
+  font-size: 0.86rem;
+}
+.tools .webmode svg {
+  color: #406990;
+  width: 17px;
+  height: 17px;
+}
+.tools .webmode:hover {
+  background: #dfedff;
+  color: #1f60e8;
+}
+.tools .webmode.lost,
+.tools .webmode.lost svg {
+  color: #b43224;
+  background: #fff3ef;
+}
+.deviceCell {
+  justify-content: flex-start;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  line-height: 1.35;
+  white-space: normal;
+}
+.deviceCell:hover {
+  border-right-color: #d5e0f1;
+  background: #f7faff;
+}
+.deviceCell:focus-visible {
+  outline-offset: -3px;
+}
+.deviceCell .state {
+  font-size: 0.81rem;
+  white-space: nowrap;
+}
+.state.viewing {
+  color: #68809c;
+}
+.state.viewing i {
+  background: #99abc3;
+}
+.schedHead {
+  min-height: 64px;
+}
+.controls .select select {
+  font-size: 14px;
+}
+.timeline.overnight {
+  min-width: 1080px;
+}
+.schedule .tip {
+  line-height: 1.45;
+}
+.zone {
+  white-space: nowrap;
+}
+.overnight .devrow {
+  min-height: 95px;
+}
+.overnight .deviceCell .machine.photo {
+  filter: drop-shadow(0 2px 2px #192c481b);
+}
+header {
+  box-shadow: 0 2px 6px #243e6303;
+}
+.card {
+  border-radius: 15px;
+  box-shadow: 0 3px 9px #172e5304;
+}
+.data-manager {
+  font-size: 0.91rem;
+  gap: 9px;
+  min-height: 40px;
+}
+.data-manager svg {
+  color: #3267cc;
+}
+.backups {
+  display: grid;
+  gap: 17px;
+}
+.backups small,
+.backups p,
+.storage-hint,
+.team-entry p,
+.team-entry small {
+  line-height: 1.7;
+}
+.backups p {
+  font-size: 0.93rem;
+}
+.backups small,
+.backups b {
+  display: block;
+}
+.backups b,
+.backups strong {
+  font-weight: 610;
+}
+.backup-line b {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.backup-line small {
+  font-size: 0.85rem;
+}
+.backup-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 23px;
+  border-bottom: 1px solid #e9edf5;
+  padding-bottom: 16px;
+}
+.backup-line button {
+  font-size: 0.9rem;
+  min-height: 39px;
+  padding: 0 14px;
+  min-width: 118px;
+}
+.where {
+  background: #f0f6ff;
+  border-radius: 11px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 5px;
+}
+.where strong {
+  color: #214e99;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.where p {
+  color: #264677;
+  font-weight: 520;
+}
+.where small {
+  color: #506685;
+}
+.storage-hint {
+  font-size: 0.82rem;
+}
+.backups .link {
+  justify-self: start;
+}
+.backups .info,
+.backups .warning {
+  margin: 0;
+}
+.import-summary {
+  color: #445a7a;
+  word-break: break-word;
+  display: grid;
+  gap: 5px;
+}
+.team-entry {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #eaf1fc, #f6f9ff 58%, #e7efff);
+}
+.team-entry form {
+  width: min(420px, 92vw);
+  display: grid;
+  gap: 17px;
+  padding: 32px;
+  border-radius: 19px;
+  box-shadow: 0 12px 42px #1f3c7612;
+}
+.team-entry .brand {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+.team-entry p {
+  font-size: 0.95rem;
+  color: #586b83;
+}
+.team-entry input,
+.team-entry .primary {
+  min-height: 46px;
+  width: 100%;
+}
+.team-entry h1 {
+  margin-bottom: -10px;
+  font-size: 1.45rem;
+}
+.team-entry small {
+  font-size: 0.82rem;
+}
+[hidden] {
+  display: none !important;
+}
+@media (min-width: 1060px) and (max-height: 860px) {
+  .head {
+    height: 63px;
+  }
+  .toolbar {
+    min-height: 82px;
+    padding-block: 18px;
+  }
+  .schedHead {
+    min-height: 58px;
+  }
+  .legend {
+    padding-block: 9px;
+  }
+  .overnight .devrow {
+    min-height: 82px;
+  }
+  .deviceCell {
+    padding-block: 9px;
+  }
+  .overnight .deviceCell .machine.photo,
+  .overnight .deviceCell .machine.photo img {
+    height: 64px;
+  }
+  .tasklist {
+    margin-top: 16px;
+  }
+  .sectionhead {
+    min-height: 60px;
+  }
+}
+@media (max-width: 1200px) {
+  .head {
+    gap: 3vw;
+  }
+  .tools {
+    gap: 9px;
+  }
+  .controls .select select {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1060px) {
+  .head {
+    gap: 2.6vw;
+  }
+  .tools .webmode {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 900px) {
+  .head {
+    height: auto;
+    gap: 3px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  .schedHead {
+    min-height: 0;
+  }
+}
+@media (max-width: 730px) {
+  :root {
+    --side: 13px;
+  }
+  html {
+    scrollbar-gutter: auto;
+  }
+  .tools .webmode {
+    padding: 4px 7px;
+    min-width: 30px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 1.07rem;
+  }
+  .card {
+    border-radius: 12px;
+  }
+  .datebar {
+    gap: 6px;
+  }
+  .overnight .devrow {
+    min-height: 80px;
+  }
+  .deviceCell .state {
+    font-size: 11px;
+    white-space: normal;
+  }
+  .deviceCell .machine {
+    flex: none;
+  }
+  .backup-line {
+    gap: 10px;
+  }
+  .backup-line button {
+    min-width: 100px;
+    font-size: 0.82rem;
+    padding: 0 10px;
+  }
+  .backup-line button svg {
+    width: 15px;
+  }
+  .backups {
+    gap: 12px;
+  }
+  .where {
+    padding: 12px;
+  }
+  .team-entry form {
+    padding: 23px;
+  }
+  .when input {
+    min-width: 0;
+  }
+  nav {
+    gap: 5px;
+  }
+}
+@media (max-width: 385px) {
+  .tools {
+    gap: 3px;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .backup-line button svg {
+    display: none;
+  }
+  .backup-line button {
+    min-width: 82px;
+  }
+  .brand img {
+    width: 27px;
+    height: 27px;
+  }
+  .weekCols .weekitem {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+dialog .actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: white;
+}
+dialog .modHead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: white;
+}
+dialog {
+  scroll-padding: 74px 0 90px;
+}
+@media (max-width: 730px) {
+  .scroll {
+    container-type: inline-size;
+  }
+  .dateBand {
+    position: sticky;
+    left: 0;
+    width: 100cqw;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .dateBand .deviceTitle {
+    display: none;
+  }
+  .dateBand > div {
+    font-size: 0.77rem;
+    white-space: nowrap;
+  }
+  .legend {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 1px 12px;
+    max-width: 100%;
+  }
+  .who {
+    font-size: 0.84rem;
+    gap: 6px;
+    padding: 6px 3px;
+  }
+  .who.active,
+  .who:first-child {
+    padding-inline: 6px;
+  }
+  .tools .webmode span {
+    display: inline;
+    font-size: 0.77rem;
+  }
+  .weekCols,
+  .timeline {
+    touch-action: pan-x pan-y;
+  }
+  .tools .webmode {
+    gap: 4px;
+  }
+  .profile {
+    padding-left: 6px;
+  }
+  .profile > button {
+    gap: 1px;
+  }
+  .tools .icon {
+    width: 28px;
+  }
+  .deviceCell {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .deviceCell .state {
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .tip > span:last-child {
+    display: none;
+  }
+  .tip .grow {
+    display: none;
+  }
+  .schedule .tip {
+    gap: 8px;
+    align-items: center;
+    display: flex;
+    font-size: 12px;
+    flex-wrap: nowrap;
+  }
+  .schedule .tip button {
+    white-space: normal;
+  }
+  .when input {
+    height: 40px;
+  }
+}
+@media (max-width: 348px) {
+  .tools .webmode svg {
+    display: none;
+  }
+  .brand {
+    font-size: 0.91rem;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .legend {
+    gap: 3px 14px;
+  }
+}

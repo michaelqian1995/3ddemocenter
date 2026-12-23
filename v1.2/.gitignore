@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+机时数据/
+.printlab-team/
+board.json
+board.lock
+team-code.txt
+*.sqlite*
+*.db
+*.db-*
+*.csv
+*.ndjson
+机时备份_*.json
