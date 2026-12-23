@@ -86,7 +86,8 @@
   <script>
     (function () {
       var KEY = 'demo_software_access';
-      var NEXT_RE = /^(dlpstudio|tuotuo-opc|pixelreader)\/?$/;
+      var NEXT_RE = /^(?:(dlpstudio|tuotuo-opc|pixelreader)\/?|source)$/;
+      var REPO = 'https://github.com/michaelqian1995/3ddemocenter';
       var form = document.getElementById('gateForm');
       var pwd = document.getElementById('gatePwd');
       var msg = document.getElementById('gateMsg');
@@ -96,7 +97,7 @@
       var unlocked = false;
       try { unlocked = sessionStorage.getItem(KEY) === 'granted'; } catch (e) {}
       if (unlocked && next) {
-        location.replace('./' + next.replace(/\/?$/, '/'));
+        location.replace(next === 'source' ? REPO : './' + next.replace(/\/?$/, '/'));
         return;
       }
       toggle.addEventListener('click', function () {
@@ -130,7 +131,7 @@
         }
         msg.className = 'msg ok';
         msg.textContent = '验证通过，正在进入…';
-        var target = next ? './' + next.replace(/\/?$/, '/') : '../#software';
+        var target = next === 'source' ? REPO : next ? './' + next.replace(/\/?$/, '/') : '../#software';
         location.replace(target);
       });
     })();
