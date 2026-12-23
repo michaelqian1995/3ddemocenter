@@ -169,8 +169,14 @@ function PrintApp() {
         children: (0, k.jsxs)("div", {
           className: "wrap head",
           children: [
-            (0, k.jsxs)("div", {
+            (0, k.jsxs)("a", {
               className: "brand",
+              href: "/",
+              title: "返回主页",
+              "aria-label": "返回 3D Demo Center 主页",
+              onClick: (U) => {
+                if (location.protocol === "file:") U.preventDefault();
+              },
               children: [(0, k.jsx)("img", { alt: "", src: assets.logo }), "微纳 3D 打印"],
             }),
             (0, k.jsx)("nav", {
