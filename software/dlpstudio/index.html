@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f60e8">
+  <meta name="description" content="DLP Studio 0.10.5（Windows x64）下载与介绍：DLP 3D 打印整板机时与报价估算工具。">
+  <meta name="referrer" content="no-referrer">
+  <title>DLP Studio 0.10.5 下载 · 3D Demo Center</title>
+  <link rel="icon" type="image/svg+xml" href="../../v1.2/src/assets/favicon.svg">
+  <link rel="stylesheet" href="../software.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="../../" aria-label="3D Demo Center 首页">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 5 35 12.5 20 20 5 12.5 20 5Z" fill="#1745CC"/>
+          <path d="M8.5 12.9 20 18.6 31.5 12.9v2.6L20 21.2 8.5 15.5v-2.6Z" fill="#FFFFFF" opacity=".35"/>
+          <path d="M5 19 20 26.5 35 19v4L20 30.5 5 26.5v-4Z" fill="#2A6BFF"/>
+          <path d="M5 27.5 20 35 35 27.5v3L20 38.5 5 31.5v-3Z" fill="#4893FF"/>
+        </svg>
+        <span class="brand-name">3D Demo Center</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../../">主页</a>
+        <a href="../../#software" aria-current="page">软件支持</a>
+      </nav>
+      <span class="brand-lab">微纳 3D 打印 · 演示中心</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <a class="crumb" href="../../#software">← 软件支持</a>
+
+    <section class="hero" aria-labelledby="app-title">
+      <div>
+        <p class="eyebrow">Software Support · DLP Studio</p>
+        <div class="app-title">
+          <h1 id="app-title">DLP Studio</h1>
+          <span class="chip">0.10.5 · Windows x64</span>
+        </div>
+        <p class="lead">面向 DLP 3D 打印的整板机时与报价估算工具：导入 STL / STEP、多模型拼版与阵列、设置工艺参数，计算整板机时并导出给客户的演示图。</p>
+        <div class="meta-row">
+          <span class="meta">版本 0.10.5</span>
+          <span class="meta">托托科技</span>
+          <span class="meta">Windows x64</span>
+          <span class="meta">压缩包约 187.6 MB</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/michaelqian1995/3ddemocenter/releases/download/dlpstudio-v0.10.5/DLPStudio-0.10.5-win-x64.zip" target="_blank" rel="noopener noreferrer" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            下载 DLPStudio-0.10.5-win-x64.zip
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/michaelqian1995/3ddemocenter/releases/tag/dlpstudio-v0.10.5" target="_blank" rel="noopener noreferrer">查看发布页</a>
+        </div>
+        <p class="hint">完整解压后运行 DLPStudio.exe。运行库（.NET 10 / Python / OpenCASCADE 等）随包提供，无需安装 SolidWorks。SLDPRT 请另存为 STEP 或 STL 后导入。</p>
+      </div>
+      <div class="visual-panel" aria-label="功能摘要">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 21 7.5 12 12 3 7.5 12 3Z"/>
+            <path d="M3 12l9 4.5 9-4.5"/>
+            <path d="M3 16.5 12 21l9-4.5"/>
+          </svg>
+        </span>
+        <h2>从模型到整板报价</h2>
+        <p>在同一工作台完成拼版、工艺、机时、报价与演示图，参数自动记忆。</p>
+        <ul class="panel-points">
+          <li>STL / STP / STEP 独立读取</li>
+          <li>多模型拼版、阵列与高度屏蔽</li>
+          <li>整板机时、逐层 CSV 与内部报价</li>
+          <li>2K / 4K 演示 PNG 导出</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">核心功能</h2>
+        <p>面向 DLP 光固化工艺的机时估算与客户演示流程。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>模型导入与拼版</h3>
+          <p>STL、STP/STEP 可独立读取并连续追加多个模型；支持单位核对（毫米 / 微米 / 英寸）、总额比例、目标长边等比缩放与平台尺寸设置。</p>
+        </article>
+        <article class="card">
+          <h3>底面、摆放与阵列</h3>
+          <p>预测底面、自由选面作为打印黏附底面，按 X / Y 定位、平台 Z 轴转角，按净距或按件数计算阵列铺满；提供等轴、俯视、前视、右视与适配视图。</p>
+        </article>
+        <article class="card">
+          <h3>整板机时计算</h3>
+          <p>按平台全部模型及阵列计算：有效曝光幅面总数、未屏蔽构建层数、层间等待与整板操作时间；支持 X/Y 分辨率、像素尺寸、重叠比例与 Z 层厚。</p>
+        </article>
+        <article class="card">
+          <h3>报价与成本</h3>
+          <p>按机型元/小时与难度倍率计算整板预估价格并生成内部报价单；价格表可独立编辑并自动保存；未设置有效时价或倍率时显示“未报价”。</p>
+        </article>
+        <article class="card">
+          <h3>高度屏蔽</h3>
+          <p>按平台绝对 Z 坐标设置多个屏蔽高度区间（µm / mm / cm），区间内层不计曝光与层间等待；支持区间合并、红框可视化，模型本身不切割。</p>
+        </article>
+        <article class="card">
+          <h3>测量标注与演示图</h3>
+          <p>一键标注、两点距离、边最短距离、夹角、矩形与圆角识别，留存多组标注；导出 2K / 4K 演示 PNG，可选参数文字排版与人工修订。</p>
+        </article>
+        <article class="card">
+          <h3>逐层明细与结构检查</h3>
+          <p>逐层页查看每层幅面与计算明细，并可导出 CSV；结构页保留当前模型前 10 项薄弱候选及定位放大入口（有限采样候选，非绝对壁厚证明）。</p>
+        </article>
+        <article class="card">
+          <h3>项目保存与配置迁移</h3>
+          <p>工艺参数与报价设置自动记忆；模型摆放、阵列与标注使用“保存项目”（.dlpproject 与同名 .assets 文件夹一起保管）。</p>
+        </article>
+        <article class="card">
+          <h3>便携运行</h3>
+          <p>运行库随包提供，无需另外安装 .NET、Python 或 SolidWorks；换电脑时复制整个软件文件夹（含 Data、runtime、CadRuntime）即可。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">使用步骤</h2>
+        <p>完整说明见压缩包内的《使用说明.txt》。</p>
+      </div>
+      <ol class="steps">
+        <li><strong>解压并启动：</strong>将压缩包完整解压到桌面或其他可写文件夹，打开文件夹中的 <strong>DLPStudio.exe</strong>；请保留 <code>runtime</code>、<code>CadRuntime</code>、<code>Data</code> 等配套目录。</li>
+        <li><strong>追加模型：</strong>点击“＋ 追加模型”导入 STL / STP / STEP，核对单位、尺寸与底面；在“摆放与阵列”中设置位置、转角与阵列。</li>
+        <li><strong>设置工艺并计算：</strong>在“加工”页填写分辨率、像素尺寸、重叠比例、层厚、曝光、层间等待与整板操作时间，选择机型与难度倍率，点击“计算整板机时”。</li>
+        <li><strong>核对并导出：</strong>查看逐层明细与预估价格；需要交付客户时点击“保存 PNG”生成演示图，或在逐层页导出 CSV。</li>
+      </ol>
+    </section>
+
+    <section class="note" aria-labelledby="notes-title">
+      <h2 id="notes-title">注意事项与文件信息</h2>
+      <ul>
+        <li>报价与机时按当前工艺参数估算；产品尺寸公差、曝光剂量、材料与接缝效果仍需实机标定。</li>
+        <li>SLDPRT 尚无内置原生读取能力，请由模型提供方导出 STEP 或 STL 后导入；详见包内《SLDPRT独立接入说明.md》。</li>
+        <li>自动记忆的是工艺与报价设置；模型摆放、阵列与标注请用“保存项目”保留，并连同 <code>.assets</code> 文件夹一起移动。</li>
+        <li>移动软件或换电脑时请复制整个文件夹；完整说明、第三方声明与 CAD 声明均在包内。</li>
+      </ul>
+      <div class="files">
+        下载文件：<code>DLPStudio-0.10.5-win-x64.zip</code>（187.6 MB）<br>
+        SHA-256：<code>E4532A0263061FC73644A45FBBBDD44C8A25371B9E1EAC9BBAC0AE05786AAFC3</code>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-title">
+      <div class="section-head">
+        <h2 id="other-title">其他软件</h2>
+      </div>
+      <div class="other-software">
+        <a class="other-card" href="../tuotuo-opc/">
+          <span><strong>TUOTUO OPC 补偿软件</strong><span>0.21.0 · Windows 11 x64 内测版</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="other-card" href="../pixelreader/">
+          <span><strong>PixelReader 像素阅读器</strong><span>1.5.0 · Windows 10/11 x64</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="bar">
+      <span>© 2026 3D Demo Center · 微纳 3D 打印</span>
+      <span class="foot-links">
+        <a href="https://github.com/michaelqian1995/3ddemocenter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>Netlify 自动部署</span>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
