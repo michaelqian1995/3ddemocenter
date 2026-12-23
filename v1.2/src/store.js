@@ -29,7 +29,7 @@ const BrowserPrefs = {
 const ui = ua.createElement;
 const PrintStore = (() => {
   let teamCode = "";
-  if (teamMode)
+  if (teamMode && !cloudSync)
     try {
       teamCode = sessionStorage.getItem(storagePrefix + "key") || "";
     } catch {}
@@ -41,6 +41,7 @@ const PrintStore = (() => {
     } catch {}
   }
   function signOut() {
+    if (cloudSync) return;
     remember("");
     window.dispatchEvent(new Event("printlab-logout"));
   }
@@ -53,7 +54,11 @@ const PrintStore = (() => {
         cache: "no-store",
         credentials: "omit",
         redirect: "error",
-        headers: { "X-Team-Code": code, ...(data === undefined ? {} : { "Content-Type": "application/json" }) },
+        headers: cloudSync
+          ? data === undefined
+            ? {}
+            : { "Content-Type": "application/json" }
+          : { "X-Team-Code": code, ...(data === undefined ? {} : { "Content-Type": "application/json" }) },
         body: data === undefined ? undefined : JSON.stringify(data),
         signal: AbortSignal.timeout(data === undefined ? 12000 : 30000),
       });
@@ -67,7 +72,7 @@ const PrintStore = (() => {
       );
     }
     const result = await response.json().catch(() => null);
-    if (response.status === 401 && code === teamCode) signOut();
+    if (!cloudSync && response.status === 401 && code === teamCode) signOut();
     if (!response.ok || !result)
       throw Object.assign(Error(result?.error || (cloudSync ? "团队服务响应异常，请稍后重试。" : "团队服务响应异常，请检查主机。")), {
         status: response.status,
@@ -75,7 +80,7 @@ const PrintStore = (() => {
     return result;
   }
   return {
-    authenticated: () => !teamMode || !!teamCode,
+    authenticated: () => !teamMode || cloudSync || !!teamCode,
     signOut,
     async join(code) {
       if (!code) throw Error("请输入团队访问码。");

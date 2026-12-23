@@ -3,7 +3,7 @@
 // existing team-mode front end can talk to it unchanged except for the API base.
 //
 // Bindings: DB (D1 database with schema.sql applied)
-// Secrets/vars: TEAM_CODE (secret, shared access code), ALLOWED_ORIGINS (optional)
+// Public access: no team code or account is required.
 
 const MAX_REV = 2 ** 53 - 2;
 const MIN_MS = 946656000000;
@@ -23,12 +23,6 @@ const TRANSITIONS = {
 };
 const JOB_REQUIRED = ["id", "deviceId", "personId", "title", "note", "start", "end", "actualStart", "actualEnd", "status"];
 const SNAPSHOT_FIELDS = ["personName", "deviceName", "color", "createdAt", "updatedAt"];
-const DEFAULT_ORIGINS = [
-  "https://3ddemocenter.netlify.app",
-  "http://127.0.0.1:8788",
-  "http://localhost:8788",
-];
-
 class Problem extends Error {
   constructor(message, status = 400) {
     super(message);
@@ -371,29 +365,12 @@ async function writeData(db, request, restore) {
   return board;
 }
 
-function compactCode(code) {
-  return String(code ?? "").toUpperCase().replace(/-/g, "").replace(/ /g, "").trim();
-}
-function safeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-function allowedOrigins(env) {
-  const list = typeof env.ALLOWED_ORIGINS === "string" && env.ALLOWED_ORIGINS.trim()
-    ? env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean)
-    : DEFAULT_ORIGINS;
-  return new Set(list);
-}
-function corsHeaders(origin, allowed) {
-  if (!origin || !allowed.has(origin)) return null;
+function corsHeaders() {
   return {
-    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "X-Team-Code, Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "600",
-    "Vary": "Origin",
   };
 }
 function jsonResponse(data, status, cors) {
@@ -426,23 +403,15 @@ async function readJsonBody(request, limit) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const origin = request.headers.get("Origin");
-    const allowed = allowedOrigins(env);
-    const cors = corsHeaders(origin, allowed);
+    const cors = corsHeaders();
     try {
       if (request.method === "OPTIONS") {
-        if (origin && !allowed.has(origin)) throw new Problem("请从团队页面打开并操作。", 403);
-        return new Response(null, { status: 204, headers: { "Vary": "Origin", ...(cors || {}) } });
+        return new Response(null, { status: 204, headers: { ...cors } });
       }
       if (url.pathname === "/" && request.method === "GET") {
         return jsonResponse({ name: "jishiguanli-api", status: "ok" }, 200, cors);
       }
       check(url.pathname.startsWith("/api/"), "找不到页面。", 404);
-      if (origin && !allowed.has(origin)) throw new Problem("请从团队页面打开并操作。", 403);
-      const code = request.headers.get("X-Team-Code");
-      check(typeof code === "string" && code.length <= 200 &&
-        safeEqual(compactCode(code), compactCode(env.TEAM_CODE || "")),
-        "团队访问码不正确或已失效。", 401);
       const path = url.pathname;
       check(["/api/board", "/api/export", "/api/restore"].includes(path), "找不到接口。", 404);
       if (request.method === "GET") {

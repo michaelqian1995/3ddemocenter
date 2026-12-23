@@ -7,7 +7,7 @@
 | 个人本机使用 | 在 Chrome 或 Edge 中打开 `index.html` | 当前浏览器、本地文件路径对应的存储 |
 | GitHub Pages 发布 | 打开发布后的网址 | 每个浏览器分别保存，网址相同也不会跨电脑同步 |
 | 部门共同排期 | 在一台主机启动团队服务，所有人打开它显示的同一个内网网址 | 主机上的一份共享数据库 |
-| 云端共享排期 | 打开已部署的网页并输入团队访问码 | Cloudflare D1 云端数据库（经 Worker API 同步） |
+| 云端共享排期 | 直接打开已部署的网页（无需访问码） | Cloudflare D1 云端数据库（经 Worker API 同步） |
 
 **四位工程师一起排期，可使用已部署页面的云端模式（见下文），或使用局域网模式。** 看右上角显示「团队共享」还是「本机数据」，即可确认正在使用哪份排期。单独把网页放进 NAS 共享文件夹，仍然是各自保存；直接双击 `index.html`（或以 `file://` 打开）始终是本机模式。
 
@@ -56,10 +56,11 @@
 
 ## 云端协作（Cloudflare Workers + D1）
 
-已部署的站点 <https://3ddemocenter.netlify.app/v1.2/> 默认接入云端 API（`https://jishiguanli-api.michaelqian1995.workers.dev/api/`）。第一次进入需要输入团队访问码，访问码由管理员单独告知，**不要提交到仓库或公开页面**。
+已部署的站点 <https://3ddemocenter.netlify.app/v1.2/> 默认接入云端 API（`https://jishiguanli-api.michaelqian1995.workers.dev/api/`）。任何人打开该网址即可直接进入使用，**不需要账号、登录或团队访问码**。
 
 - 排期、人员、设备和任务历史保存在 Cloudflare D1，所有成员共用同一份数据。前台约每 6 秒同步一次；两人抢约同一时段时，先保存的预约生效，另一人会自动刷新并核对。
-- 持码成员都可以编辑或取消所有人的预约，与局域网模式相同，没有分级权限。访问码可在 Cloudflare 用 `npx wrangler secret put TEAM_CODE` 更换；更换后旧码立即失效，成员需重新输入新码。
+- 任何打开网页的访问者都可以编辑或取消所有人的预约，与局域网模式相同，没有分级权限；请勿将敏感信息放入团队排期。
+- 局域网团队模式仍保留访问码；云端公开站点已不再使用访问码。
 - **免费额度**：Cloudflare Workers 免费档每天 100,000 次请求。页面打开时每 6 秒轮询一次，约 14,400 次/人/天（6 人约 86,400 次/天），请避免同一个人同时开多个标签页。超出后当天（UTC 零点重置）请求会被限流；长期不够可升级 Workers Paid（约 $5/月）。D1 免费档每天 500 万行读取、10 万行写入、5 GB 存储，本应用的数据量远低于这些额度。
 - 中国大陆网络访问 `*.workers.dev` 可能不稳定。页面打不开、提示“无法连接云端团队服务”或保存失败时，先确认网络可访问该域；静态页面仍由 Netlify 提供。
 - 备份：在页面右上角团队菜单可「导出备份」下载 JSON。导入备份/恢复只允许覆盖全新的团队数据库，所以**日常请定期导出备份**；Cloudflare 控制台的 D1 也提供 Time Travel 等恢复能力。
@@ -71,11 +72,10 @@
 cd cloudflare
 cp wrangler.example.toml wrangler.toml   # 填入 npx wrangler d1 create jishiguanli 得到的 database_id
 npx wrangler d1 execute jishiguanli --remote --file=schema.sql
-npx wrangler secret put TEAM_CODE        # 输入团队访问码
 npx wrangler deploy
 ```
 
-`wrangler.toml` 和 `.dev.vars` 已被 `.gitignore` 忽略，真实的 `database_id` 和访问码不会提交到仓库。
+`wrangler.toml` 和 `.dev.vars` 已被 `.gitignore` 忽略，真实的 `database_id` 不会提交到仓库。云端 Worker 不需要任何 secret 或环境变量。
 
 ## 修改源码
 

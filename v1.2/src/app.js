@@ -276,7 +276,7 @@ function PrintApp() {
                             ui(Jo),
                             "同步最新排期",
                           ),
-                          teamMode && ui("button", { onClick: PrintStore.signOut }, ui(Bl), "退出团队"),
+                          teamMode && !cloudSync && ui("button", { onClick: PrintStore.signOut }, ui(Bl), "退出团队"),
                         ],
                       }),
                   ],

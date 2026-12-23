@@ -9,9 +9,4 @@ binding = "DB"
 database_name = "jishiguanli"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 
-[vars]
-ALLOWED_ORIGINS = "https://3ddemocenter.netlify.app,http://127.0.0.1:8788,http://localhost:8788"
-
-# Shared access code is a secret, set it once with:
-#   npx wrangler secret put TEAM_CODE
-# (or put TEAM_CODE=XXXX-XXXX-XXXX-XXXX in .dev.vars for local development only)
+# The public API has no access code and needs no secrets or extra vars.

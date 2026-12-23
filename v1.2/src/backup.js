@@ -96,7 +96,7 @@ function DataPanel({ board, close, apply, refresh }) {
       ui(
         "div",
         { className: "where" },
-        ui("strong", null, ui(teamMode ? Go : Zo), teamMode ? "团队共享 · 局域网" : "本机保存 · 当前浏览器"),
+        ui("strong", null, ui(teamMode ? Go : Zo), teamMode ? (cloudSync ? "团队共享 · 云端" : "团队共享 · 局域网") : "本机保存 · 当前浏览器"),
         ui("p", null, describe(board)),
         ui(
           "small",

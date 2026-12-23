@@ -18,7 +18,7 @@
 - 部署流程：向 `main` 分支 push 后，Netlify 会自动构建并发布；其他分支只生成预览。
 - 更新主页：直接修改根目录的 `index.html`，或把新的工具页面放到独立目录（例如 `v2/`），再在网格里加一个入口格子。
 - 更新 V1.2：修改 `v1.2/src/` 后在 `v1.2/` 目录运行 `python build.py --cloud-api=https://jishiguanli-api.michaelqian1995.workers.dev/api/` 重新生成单文件 `v1.2/index.html`（需保留 `--cloud-api` 才能接入云端共享，不带参数会退回本机/局域网模式），再提交推送。
-- 云端数据：排期保存在 Cloudflare D1（通过 Worker `https://jishiguanli-api.michaelqian1995.workers.dev/api/` 同步），首次进入 V1.2 需要输入管理员单独提供的团队访问码；访问码、真实的 `database_id` 和 `wrangler.toml` 均不提交到仓库。修改 `cloudflare/worker.js` 后在该目录运行 `npx wrangler deploy`。
+- 云端数据：排期保存在 Cloudflare D1（通过 Worker `https://jishiguanli-api.michaelqian1995.workers.dev/api/` 同步），打开 V1.2 即可直接使用，**无需账号、登录或访问码**，任何访问者均可编辑同一份排期。真实的 `database_id` 和 `wrangler.toml` 不提交到仓库；修改 `cloudflare/worker.js` 后在该目录运行 `npx wrangler deploy`。
 - 云端免费额度：Workers 每天 100,000 次请求（6 秒轮询约 14,400 次/人/天，6 人约 86,400 次/天），D1 每天 500 万行读取、10 万行写入、5 GB 存储。请定期在 V1.2 中导出备份。
 
 ## 屏幕适配
