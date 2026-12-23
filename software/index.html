@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f60e8">
+  <meta name="referrer" content="no-referrer">
+  <title>访问验证 · 3D Demo Center</title>
+  <link rel="icon" type="image/svg+xml" href="../v1.2/src/assets/favicon.svg">
+  <style>
+    :root { --line: #e4e9f1; --ink: #14243f; --muted: #63728a; --blue: #1f60e8; --pale: #edf4ff; --faint: #94a4ba; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(900px 420px at 85% -10%, #dfeaff 0, rgba(223, 234, 255, 0) 60%), linear-gradient(180deg, #f7f9fd 0%, #eef2f9 100%);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .gate {
+      width: min(430px, 100%);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(31, 96, 232, .09), 0 2px 8px rgba(20, 36, 63, .04);
+      padding: 30px 28px 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 13.5px; }
+    .brand svg { width: 28px; height: 28px; }
+    .eyebrow { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin: 0 0 6px; }
+    h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; }
+    .sub { margin: 0 0 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+    .field { position: relative; display: flex; align-items: center; }
+    input {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #d6dfec;
+      border-radius: 10px;
+      padding: 0 68px 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fbfdff;
+      outline: none;
+    }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 96, 232, .12); }
+    .toggle { position: absolute; right: 8px; border: 0; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+    .toggle:hover { color: var(--blue); background: var(--pale); }
+    .submit { width: 100%; height: 42px; margin-top: 12px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .submit:hover { background: #174fd0; }
+    .msg { min-height: 20px; margin: 10px 0 0; font-size: 12px; color: #c0392b; }
+    .msg.ok { color: #1a7f4b; }
+    .note { margin: 14px 0 0; padding-top: 13px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.6; color: var(--faint); }
+    .back { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--blue); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="gate" aria-labelledby="gateTitle">
+    <a class="brand" href="../" aria-label="返回 3D Demo Center 主页">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 5 35 12.5 20 20 5 12.5 20 5Z" fill="#1745CC"/>
+        <path d="M8.5 12.9 20 18.6 31.5 12.9v2.6L20 21.2 8.5 15.5v-2.6Z" fill="#FFFFFF" opacity=".35"/>
+        <path d="M5 19 20 26.5 35 19v4L20 30.5 5 26.5v-4Z" fill="#2A6BFF"/>
+        <path d="M5 27.5 20 35 35 27.5v3L20 38.5 5 31.5v-3Z" fill="#4893FF"/>
+      </svg>
+      <span>3D Demo Center</span>
+    </a>
+    <p class="eyebrow">Software Support</p>
+    <h1 id="gateTitle">软件支持 · 访问验证</h1>
+    <p class="sub">请输入访问密码后继续查看软件介绍与下载页面。</p>
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <input id="gatePwd" name="password" type="password" autocomplete="current-password" placeholder="访问密码" aria-label="访问密码" required>
+        <button class="toggle" type="button" id="gateToggle" aria-label="显示密码">显示</button>
+      </div>
+      <button class="submit" type="submit">验证并进入</button>
+      <p class="msg" id="gateMsg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="note">该页面仅用于拦截外部人员随意查看，密码由站点管理员告知。验证通过后，本次浏览器会话内无需重复输入。</p>
+    <a class="back" href="../">← 返回主页</a>
+  </main>
+  <script>
+    (function () {
+      var KEY = 'demo_software_access';
+      var NEXT_RE = /^(dlpstudio|tuotuo-opc|pixelreader)\/?$/;
+      var form = document.getElementById('gateForm');
+      var pwd = document.getElementById('gatePwd');
+      var msg = document.getElementById('gateMsg');
+      var toggle = document.getElementById('gateToggle');
+      var next = new URLSearchParams(location.search).get('next') || '';
+      if (!NEXT_RE.test(next)) next = '';
+      var unlocked = false;
+      try { unlocked = sessionStorage.getItem(KEY) === 'granted'; } catch (e) {}
+      if (unlocked && next) {
+        location.replace('./' + next.replace(/\/?$/, '/'));
+        return;
+      }
+      toggle.addEventListener('click', function () {
+        var show = pwd.type === 'password';
+        pwd.type = show ? 'text' : 'password';
+        toggle.textContent = show ? '隐藏' : '显示';
+        toggle.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+        pwd.focus();
+      });
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = pwd.value.trim();
+        if (!v) {
+          msg.className = 'msg';
+          msg.textContent = '请输入访问密码。';
+          pwd.focus();
+          return;
+        }
+        if (v !== '3ddemocenter') {
+          msg.className = 'msg';
+          msg.textContent = '访问密码不正确，请重试。';
+          pwd.select();
+          return;
+        }
+        try {
+          sessionStorage.setItem(KEY, 'granted');
+        } catch (e) {
+          msg.className = 'msg';
+          msg.textContent = '当前浏览器禁用了会话存储，无法完成验证。';
+          return;
+        }
+        msg.className = 'msg ok';
+        msg.textContent = '验证通过，正在进入…';
+        var target = next ? './' + next.replace(/\/?$/, '/') : '../#software';
+        location.replace(target);
+      });
+    })();
+  </script>
+</body>
+</html>
