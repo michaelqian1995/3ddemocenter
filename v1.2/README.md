@@ -7,8 +7,9 @@
 | 个人本机使用 | 在 Chrome 或 Edge 中打开 `index.html` | 当前浏览器、本地文件路径对应的存储 |
 | GitHub Pages 发布 | 打开发布后的网址 | 每个浏览器分别保存，网址相同也不会跨电脑同步 |
 | 部门共同排期 | 在一台主机启动团队服务，所有人打开它显示的同一个内网网址 | 主机上的一份共享数据库 |
+| 云端共享排期 | 打开已部署的网页并输入团队访问码 | Cloudflare D1 云端数据库（经 Worker API 同步） |
 
-**四位工程师一起排期，请用下方的局域网模式。** 看右上角显示「团队共享」还是「本机数据」，即可确认正在使用哪份排期。单独把网页放进 NAS 共享文件夹，仍然是各自保存。
+**四位工程师一起排期，可使用已部署页面的云端模式（见下文），或使用局域网模式。** 看右上角显示「团队共享」还是「本机数据」，即可确认正在使用哪份排期。单独把网页放进 NAS 共享文件夹，仍然是各自保存；直接双击 `index.html`（或以 `file://` 打开）始终是本机模式。
 
 ## 从预约到取样
 
@@ -53,8 +54,32 @@
 
 默认数据目录为主机用户目录下的 `.printlab-team`，其中包含 `printlab.sqlite3` 和 `team-code.txt`。建议只运行一份服务，数据库放主机本地磁盘，导出的备份可以放 NAS。命令去掉 `--lan` 时仅主机可访问。
 
+## 云端协作（Cloudflare Workers + D1）
+
+已部署的站点 <https://3ddemocenter.netlify.app/v1.2/> 默认接入云端 API（`https://jishiguanli-api.michaelqian1995.workers.dev/api/`）。第一次进入需要输入团队访问码，访问码由管理员单独告知，**不要提交到仓库或公开页面**。
+
+- 排期、人员、设备和任务历史保存在 Cloudflare D1，所有成员共用同一份数据。前台约每 6 秒同步一次；两人抢约同一时段时，先保存的预约生效，另一人会自动刷新并核对。
+- 持码成员都可以编辑或取消所有人的预约，与局域网模式相同，没有分级权限。访问码可在 Cloudflare 用 `npx wrangler secret put TEAM_CODE` 更换；更换后旧码立即失效，成员需重新输入新码。
+- **免费额度**：Cloudflare Workers 免费档每天 100,000 次请求。页面打开时每 6 秒轮询一次，约 14,400 次/人/天（6 人约 86,400 次/天），请避免同一个人同时开多个标签页。超出后当天（UTC 零点重置）请求会被限流；长期不够可升级 Workers Paid（约 $5/月）。D1 免费档每天 500 万行读取、10 万行写入、5 GB 存储，本应用的数据量远低于这些额度。
+- 中国大陆网络访问 `*.workers.dev` 可能不稳定。页面打不开、提示“无法连接云端团队服务”或保存失败时，先确认网络可访问该域；静态页面仍由 Netlify 提供。
+- 备份：在页面右上角团队菜单可「导出备份」下载 JSON。导入备份/恢复只允许覆盖全新的团队数据库，所以**日常请定期导出备份**；Cloudflare 控制台的 D1 也提供 Time Travel 等恢复能力。
+- 个人使用或离线时，直接双击 `index.html`（`file://`）自动使用本机 IndexedDB；从网址打开但想使用本机数据时，可在地址后加 `?local=1`。
+
+云端 Worker 源文件在本仓库的 `cloudflare/` 目录（`worker.js`、`schema.sql`、`wrangler.example.toml`）。部署或修改 worker 需要 Node.js 18+：
+
+```sh
+cd cloudflare
+cp wrangler.example.toml wrangler.toml   # 填入 npx wrangler d1 create jishiguanli 得到的 database_id
+npx wrangler d1 execute jishiguanli --remote --file=schema.sql
+npx wrangler secret put TEAM_CODE        # 输入团队访问码
+npx wrangler deploy
+```
+
+`wrangler.toml` 和 `.dev.vars` 已被 `.gitignore` 忽略，真实的 `database_id` 和访问码不会提交到仓库。
+
 ## 修改源码
 
 - 首页已经构建完成。修改 `src/` 后执行 `python build.py` 重新生成 `index.html`，再上传更新后的首页。直接修改生成文件的内容会在下次构建时被覆盖。
+- 仓库中已提交的 `index.html` 是用 `python build.py --cloud-api=https://jishiguanli-api.michaelqian1995.workers.dev/api/` 构建的云端版（含 `printlab-api` meta 和 CSP connect-src）。重新部署前请带上该参数；不带参数构建则得到本机/局域网版。
 - `src/schedule.js` 和 `src/editor.js` 处理排期和预约，`src/reports.js` 处理记录统计，`src/db.js` 和 `src/store.js` 处理保存与同步。图片及第三方许可在 `src/assets/`，浏览器运行库在 `src/runtime.js`。
 - 构建和团队服务均只用 Python 标准库。运行 `python team/test_team.py` 可在临时目录中测试团队服务。

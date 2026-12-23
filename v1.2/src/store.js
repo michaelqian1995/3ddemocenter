@@ -1,5 +1,12 @@
-// Shared interface for the one-file app and the optional same-origin LAN service.
-const teamMode = document.querySelector('meta[name="printlab-mode"]').content === "team";
+// Shared interface for the one-file app, the optional LAN service and the Cloudflare Worker API.
+const apiMeta = document.querySelector('meta[name="printlab-api"]');
+const cloudSync = !!(apiMeta && apiMeta.content);
+const apiBase = cloudSync ? apiMeta.content.replace(/\/?$/, "/") : "./api/";
+// Opening the file directly (or adding ?local=1) always keeps data in this browser.
+const forceLocal = location.protocol === "file:" || new URLSearchParams(location.search).has("local");
+const teamMode =
+  !forceLocal &&
+  (document.querySelector('meta[name="printlab-mode"]').content === "team" || cloudSync);
 const storagePrefix =
   "printlab-v12:" + (teamMode ? "lan:" : "local:") + location.pathname.replace(/\/index\.html$/i, "/") + ":";
 const BrowserPrefs = {
@@ -41,7 +48,7 @@ const PrintStore = (() => {
     if (!teamMode) throw Error("本机模式只使用浏览器存储。");
     let response;
     try {
-      response = await fetch("./api/" + path, {
+      response = await fetch(apiBase + path, {
         method: data === undefined ? "GET" : "POST",
         cache: "no-store",
         credentials: "omit",
@@ -53,14 +60,16 @@ const PrintStore = (() => {
     } catch (err) {
       throw Error(
         data === undefined
-          ? "无法连接团队主机，请检查局域网和主机程序。"
+          ? cloudSync
+            ? "无法连接云端团队服务，请检查网络后重试。"
+            : "无法连接团队主机，请检查局域网和主机程序。"
           : "未收到保存确认，请先同步核对记录，再决定是否重试。",
       );
     }
     const result = await response.json().catch(() => null);
     if (response.status === 401 && code === teamCode) signOut();
     if (!response.ok || !result)
-      throw Object.assign(Error(result?.error || "团队服务响应异常，请检查主机。"), {
+      throw Object.assign(Error(result?.error || (cloudSync ? "团队服务响应异常，请稍后重试。" : "团队服务响应异常，请检查主机。")), {
         status: response.status,
       });
     return result;
@@ -121,7 +130,7 @@ function TeamEntry() {
       type("");
       setReady(true);
     } catch (e) {
-      warn(messageFor(e, "请检查访问码及主机地址。"));
+      warn(messageFor(e, "请检查访问码及网络。"));
     } finally {
       waiting(false);
     }
@@ -134,7 +143,7 @@ function TeamEntry() {
       { onSubmit: join, className: "card" },
       ui("div", { className: "brand" }, ui("img", { src: assets.logo, alt: "" }), "微纳 3D 打印"),
       ui("h1", null, "连接团队排期"),
-      ui("p", null, "请输入主机启动时显示的团队访问码。"),
+      ui("p", null, cloudSync ? "请输入团队访问码。" : "请输入主机启动时显示的团队访问码。"),
       ui("input", {
         type: "password",
         value: password,
